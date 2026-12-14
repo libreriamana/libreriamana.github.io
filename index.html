@@ -5,34 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dignas · Biblias</title>
 <meta name="description" content="Biblias con pedido directo por WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <header class="barra">
-  <a class="logo" href="#inicio">✝ Dignas</a>
+  <a class="logo" href="#inicio">
+    <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M32 2v14M27 7h10" stroke="#D48B2A" stroke-width="3" fill="none"/><path d="M32 24C24 17 13 17 5 20v17c8-3 19-3 27 3 8-6 19-6 27-3V20c-8-3-19-3-27 4Z" fill="#6B0F24"/><path d="M32 25v14M9 25c7-2 14-1 19 2M9 31c7-2 14-1 19 2M55 25c-7-2-14-1-19 2M55 31c-7-2-14-1-19 2" stroke="#FFF6EB" stroke-width="1.5" fill="none"/></svg>
+    <span>Dignas<small>LIBRERÍA BÍBLICA</small></span>
+  </a>
   <nav>
-    <a href="#inicio">Inicio</a>
+    <a href="#inicio" class="activo">Inicio</a>
     <a href="#catalogo">Biblias</a>
     <a href="#pedir">Cómo pedir</a>
   </nav>
   <input id="buscar" type="search" placeholder="Buscar biblia o referencia…" aria-label="Buscar">
+  <button id="abrir-carrito" type="button" aria-label="Ver carrito">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+    <span id="contador" hidden></span>
+  </button>
 </header>
 
 <main>
   <section id="inicio" class="portada">
-    <div>
+    <div class="texto">
       <p class="ante">LIBRERÍA DIGNAS</p>
-      <h1>La Palabra, cerca de ti</h1>
-      <p>Encuentra tu Biblia y pídela directamente por WhatsApp.</p>
-      <a class="boton" href="#catalogo">Ver biblias</a>
-      <a class="boton claro" data-wa="Hola, quiero información sobre sus biblias." href="#">Escríbenos</a>
+      <h1>La Palabra, <em>cerca de ti</em></h1>
+      <p>Encuentra tu Biblia ideal y pídela directamente por WhatsApp.</p>
+      <a class="boton naranja" href="#catalogo">Ver biblias →</a>
+      <a class="boton borde" data-wa="Hola, quiero información sobre sus biblias." href="#">Escríbenos</a>
     </div>
-    <div class="abanico" id="abanico" aria-hidden="true"></div>
+    <img class="arte" src="img/portada-biblias.jpg" alt="Biblias Reina-Valera 1960, NVI y de Jerusalén rodeadas de flores">
   </section>
 
   <section id="catalogo">
-    <h2>Nuestras Biblias</h2>
+    <h2 class="adorno"><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg><span>Nuestras Biblias</span><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg></h2>
     <div class="rejilla" id="rejilla"></div>
     <p id="aviso" role="status"></p>
   </section>
@@ -48,6 +55,14 @@
 </main>
 
 <footer>Dignas · WhatsApp <a data-wa="Hola, tengo una pregunta." href="#">321 495 6073</a></footer>
+
+<dialog id="carrito" aria-labelledby="titulo-carrito">
+  <button id="cerrar-carrito" type="button" aria-label="Cerrar">✕</button>
+  <h2 id="titulo-carrito">Tu pedido</h2>
+  <ul id="lista-carrito"></ul>
+  <p id="total"></p>
+  <a id="enviar" class="boton" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+</dialog>
 
 <dialog id="visor" aria-label="Fotos del producto">
   <button id="cerrar" type="button" aria-label="Cerrar">✕</button>
@@ -162,10 +177,49 @@ function tarjeta(p) {
     boton.target = "_blank";
     boton.rel = "noopener";
   }
+  const sumar = crear("button", "boton agregar", "Agregar al carrito");
+  sumar.type = "button";
+  sumar.onclick = () => { carrito.set(p.referencia, { p, n: (carrito.get(p.referencia)?.n || 0) + 1 }); pintarCarrito(); };
   a.append(galeria(p), crear("small", "", p.referencia), crear("h3", "", p.nombre),
     crear("p", "", `${p.version_o_autor} · ${p.detalle}`), crear("strong", "precio", pesos(p.precio)), boton);
+  if (!agotado) a.append(sumar);
   return a;
 }
+
+// Carrito: reúne varias biblias en un solo mensaje
+const carrito = new Map();
+const dialogoCarrito = document.getElementById("carrito");
+
+function pintarCarrito() {
+  const items = [...carrito.values()];
+  const unidades = items.reduce((t, i) => t + i.n, 0);
+  const total = items.reduce((t, i) => t + i.n * i.p.precio, 0);
+  const contador = document.getElementById("contador");
+  contador.textContent = unidades;
+  contador.hidden = !unidades;
+  document.getElementById("lista-carrito").replaceChildren(...items.map(({ p, n }) => {
+    const li = crear("li");
+    const quitar = crear("button", "", "Quitar");
+    quitar.type = "button";
+    quitar.onclick = () => { carrito.delete(p.referencia); pintarCarrito(); };
+    li.append(crear("span", "", `${n} × ${p.nombre}`), crear("strong", "", pesos(n * p.precio)), quitar);
+    return li;
+  }));
+  document.getElementById("total").textContent = unidades ? `Total: ${pesos(total)}` : "Tu carrito está vacío.";
+  const enviar = document.getElementById("enviar");
+  enviar.hidden = !unidades;
+  enviar.href = enlace(`Hola, quiero pedir:\n${items.map(({ p, n }) => `- ${n} × ${p.nombre} (Ref. ${p.referencia})`).join("\n")}\nTotal: ${pesos(total)}. ¿Está disponible?`);
+}
+document.getElementById("abrir-carrito").onclick = () => { pintarCarrito(); dialogoCarrito.showModal(); };
+document.getElementById("cerrar-carrito").onclick = () => dialogoCarrito.close();
+
+// Marca en el menú la sección visible
+const enlaces = [...document.querySelectorAll("nav a")];
+addEventListener("scroll", () => {
+  let activo = enlaces[0];
+  enlaces.forEach(a => { if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight / 3) activo = a; });
+  enlaces.forEach(a => a.classList.toggle("activo", a === activo));
+}, { passive: true });
 
 document.querySelectorAll("[data-wa]").forEach(a => {
   a.href = enlace(a.dataset.wa);
@@ -198,7 +252,6 @@ const aviso = document.getElementById("aviso");
 fetch("productos.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(productos => {
-    document.getElementById("abanico").append(...productos.slice(0, 3).map(p => cubierta(p)));
     const pintar = texto => {
       const q = limpio(texto);
       const lista = productos.filter(p => limpio([p.referencia, p.nombre, p.version_o_autor, p.detalle].join(" ")).includes(q));

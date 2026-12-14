@@ -6,7 +6,7 @@
     "version_o_autor": "RVR 1960",
     "detalle": "Letra grande · Tapa dura",
     "precio": 89000,
-    "color": "#3f4a5c",
+    "color": "#4a2c1f",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-001.jpg",
@@ -20,7 +20,7 @@
     "version_o_autor": "NVI",
     "detalle": "Tapa flexible",
     "precio": 75000,
-    "color": "#7a3b42",
+    "color": "#7a2a22",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-002.jpg",
@@ -34,7 +34,7 @@
     "version_o_autor": "Edición latinoamericana",
     "detalle": "Notas y mapas",
     "precio": 120000,
-    "color": "#4f6149",
+    "color": "#5f6638",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-003.jpg",
@@ -48,7 +48,7 @@
     "version_o_autor": "DHH",
     "detalle": "Lenguaje sencillo · Con deuterocanónicos",
     "precio": 65000,
-    "color": "#8a6248",
+    "color": "#9a4527",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-004.jpg",
@@ -62,7 +62,7 @@
     "version_o_autor": "RVR 1960",
     "detalle": "Con notas y concordancia · Tapa dura",
     "precio": 149000,
-    "color": "#514238",
+    "color": "#3b2219",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-005.jpg",
