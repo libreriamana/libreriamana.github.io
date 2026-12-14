@@ -6,9 +6,12 @@
     "version_o_autor": "RVR 1960",
     "detalle": "Letra grande · Tapa dura",
     "precio": 89000,
-    "foto": "fotos/BIB-001.jpg",
     "color": "#3f4a5c",
-    "disponible": "si"
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-001.jpg",
+      "fotos/BIB-001-2.jpg"
+    ]
   },
   {
     "referencia": "BIB-002",
@@ -17,9 +20,12 @@
     "version_o_autor": "NVI",
     "detalle": "Tapa flexible",
     "precio": 75000,
-    "foto": "fotos/BIB-002.jpg",
     "color": "#7a3b42",
-    "disponible": "si"
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-002.jpg",
+      "fotos/BIB-002-2.jpg"
+    ]
   },
   {
     "referencia": "BIB-003",
@@ -28,9 +34,12 @@
     "version_o_autor": "Edición latinoamericana",
     "detalle": "Notas y mapas",
     "precio": 120000,
-    "foto": "fotos/BIB-003.jpg",
     "color": "#4f6149",
-    "disponible": "si"
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-003.jpg",
+      "fotos/BIB-003-2.jpg"
+    ]
   },
   {
     "referencia": "BIB-004",
@@ -39,9 +48,12 @@
     "version_o_autor": "DHH",
     "detalle": "Lenguaje sencillo · Con deuterocanónicos",
     "precio": 65000,
-    "foto": "fotos/BIB-004.jpg",
     "color": "#8a6248",
-    "disponible": "si"
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-004.jpg",
+      "fotos/BIB-004-2.jpg"
+    ]
   },
   {
     "referencia": "BIB-005",
@@ -50,8 +62,11 @@
     "version_o_autor": "RVR 1960",
     "detalle": "Con notas y concordancia · Tapa dura",
     "precio": 149000,
-    "foto": "fotos/BIB-005.jpg",
     "color": "#514238",
-    "disponible": "si"
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-005.jpg",
+      "fotos/BIB-005-2.jpg"
+    ]
   }
 ]
