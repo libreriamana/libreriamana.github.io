@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dignas · Biblias</title>
+<meta name="description" content="Biblias con pedido directo por WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="#inicio">✝ Dignas</a>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Biblias</a>
+    <a href="#pedir">Cómo pedir</a>
+  </nav>
+  <input id="buscar" type="search" placeholder="Buscar biblia o referencia…" aria-label="Buscar">
+</header>
+
+<main>
+  <section id="inicio" class="portada">
+    <div>
+      <p class="ante">LIBRERÍA DIGNAS</p>
+      <h1>La Palabra, cerca de ti</h1>
+      <p>Encuentra tu Biblia y pídela directamente por WhatsApp.</p>
+      <a class="boton" href="#catalogo">Ver biblias</a>
+      <a class="boton claro" data-wa="Hola, quiero información sobre sus biblias." href="#">Escríbenos</a>
+    </div>
+    <div class="abanico" id="abanico" aria-hidden="true"></div>
+  </section>
+
+  <section id="catalogo">
+    <h2>Nuestras biblias</h2>
+    <div class="rejilla" id="rejilla"></div>
+    <p id="aviso" role="status"></p>
+  </section>
+
+  <section id="pedir">
+    <h2>Cómo pedir</h2>
+    <ol class="pasos">
+      <li><strong>Elige</strong> tu Biblia en el catálogo.</li>
+      <li><strong>Toca</strong> “Pedir por WhatsApp”: el mensaje ya va escrito.</li>
+      <li><strong>Acordamos</strong> pago y entrega en el chat.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>Dignas · WhatsApp <a data-wa="Hola, tengo una pregunta." href="#">321 495 6073</a></footer>
+
+<script>
+const TELEFONO = "573214956073";
+const enlace = m => `https://wa.me/${TELEFONO}?text=${encodeURIComponent(m)}`;
+const pesos = n => "$ " + Number(n).toLocaleString("es-CO");
+const limpio = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+function crear(etiqueta, clase, texto) {
+  const e = document.createElement(etiqueta);
+  if (clase) e.className = clase;
+  if (texto) e.textContent = texto;
+  return e;
+}
+
+// Portada dibujada; si existe la foto, la reemplaza
+function cubierta(p) {
+  const c = crear("div", "cubierta");
+  c.style.setProperty("--tapa", p.color || "#514238");
+  c.append(crear("span", "cruz", "✝"), crear("span", "titulo", p.nombre.replace(/^Biblia (de )?/, "")));
+  if (p.foto) {
+    const img = new Image();
+    img.alt = p.nombre;
+    img.onload = () => c.replaceChildren(img);
+    img.src = p.foto;
+  }
+  return c;
+}
+
+function tarjeta(p) {
+  const a = crear("article", "tarjeta");
+  const agotado = String(p.disponible).toLowerCase() === "no";
+  const boton = crear("a", "boton", agotado ? "Agotado" : "Pedir por WhatsApp");
+  if (agotado) a.classList.add("agotado");
+  else {
+    boton.href = enlace(`Hola, quiero pedir: ${p.nombre} (Ref. ${p.referencia}) por ${pesos(p.precio)}. ¿Está disponible?`);
+    boton.target = "_blank";
+    boton.rel = "noopener";
+  }
+  a.append(cubierta(p), crear("small", "", p.referencia), crear("h3", "", p.nombre),
+    crear("p", "", `${p.version_o_autor} · ${p.detalle}`), crear("strong", "precio", pesos(p.precio)), boton);
+  return a;
+}
+
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = enlace(a.dataset.wa);
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+const rejilla = document.getElementById("rejilla");
+const aviso = document.getElementById("aviso");
+
+fetch("productos.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(productos => {
+    document.getElementById("abanico").append(...productos.slice(0, 3).map(cubierta));
+    const pintar = texto => {
+      const q = limpio(texto);
+      const lista = productos.filter(p => limpio([p.referencia, p.nombre, p.version_o_autor, p.detalle].join(" ")).includes(q));
+      rejilla.replaceChildren(...lista.map(tarjeta));
+      aviso.textContent = lista.length ? "" : "No encontramos resultados.";
+    };
+    pintar("");
+    document.getElementById("buscar").addEventListener("input", e => {
+      pintar(e.target.value);
+      if (e.target.value) document.getElementById("catalogo").scrollIntoView();
+    });
+  })
+  .catch(() => aviso.textContent = "No se pudo cargar el catálogo. Escríbenos por WhatsApp.");
+</script>
+</body>
+</html>
