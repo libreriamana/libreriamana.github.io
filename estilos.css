@@ -126,3 +126,6 @@ body:has(#visor[open]) { overflow: hidden; }
 .tarjeta.oculta { opacity: 0; transform: translate3d(0, 50px, -250px); transition: none; }
 .galeria .flecha { top: auto; bottom: 8px; translate: none; width: 32px; height: 32px; }
 .galeria .cuenta { bottom: auto; top: 8px; }
+
+.portada h1.versiculo { font-size: clamp(1.8rem, 2.6vw, 2.8rem); line-height: 1.2; font-style: italic; font-weight: 500; }
+.versiculo cite { display: block; margin-top: 10px; font-size: 1.2rem; color: var(--beige-dorado); }

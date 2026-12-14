@@ -1,4 +1,4 @@
-# Dignas · Tienda de biblias
+# Maná · Tienda de biblias
 
 ## Agregar o cambiar un producto (desde GitHub)
 1. Sube las fotos a `fotos/`: `BIB-006.jpg`, `BIB-006-2.jpg`... (verticales, unos 300 KB). Para cambiar una foto de ejemplo, sube la tuya con el mismo nombre.
