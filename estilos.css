@@ -57,3 +57,7 @@ footer { padding: 28px 6%; text-align: center; background: var(--marron-oscuro);
   section { padding: 40px 16px; }
   .barra { padding: 14px 16px; }
 }
+h1 { text-wrap: balance; }
+.abanico .titulo { font-size: .85rem; }
+.abanico .cubierta { padding: 16px 6px; }
+.abanico .cubierta:has(img) { padding: 0; }
