@@ -202,7 +202,21 @@ body:has(#visor[open]) { overflow: hidden; }
 .tk svg { width: 27px; height: 27px; }
 @media (max-width: 700px) { footer { justify-content: center; text-align: center; } .redes { justify-content: center; } }
 
-/* Secciones de productos */
-.buscador { display: flex; align-items: center; }
+/* Filtro de precios desplegable */
+.buscador { position: relative; display: flex; align-items: center; gap: 8px; }
+#buscar { order: 0; }
+#filtro-boton { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #F6DCC8; color: var(--vino); cursor: pointer; }
+#filtro-boton[aria-expanded="true"] { background: var(--vino); color: var(--crema); }
+#filtro-boton svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+#filtro-marca { position: absolute; top: -3px; right: -3px; min-width: 18px; border-radius: 99px; background: var(--naranja); color: #fff; font-size: .7rem; line-height: 18px; text-align: center; }
+#panel-filtro { position: absolute; top: calc(100% + 10px); right: 0; z-index: 30; width: min(320px, calc(100vw - 32px)); padding: 18px; border: 1px solid var(--beige-dorado); border-radius: 18px; background: var(--crema); box-shadow: 0 14px 34px rgba(60,28,12,.3); }
+.titulo-panel { margin: 0 0 8px; font: 600 1.1rem var(--serif); color: var(--vino); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip { padding: 8px 14px; border: 1px solid var(--beige-dorado); border-radius: 99px; background: #fff; color: var(--chocolate); font: .85rem Inter, system-ui, sans-serif; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--vino); border-color: var(--vino); color: var(--crema); }
+#quitar-filtros { padding: 0; border: 0; background: none; color: var(--naranja); font: 600 .85rem Inter, system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .coleccion + .coleccion { padding-top: 12px; }
 @media (max-width: 900px) { .buscador { order: 4; width: 100%; } #buscar { flex: 1; width: auto; min-width: 0; } }
+#resultados { margin: 0 0 10px; font-size: .85rem; font-weight: 600; color: var(--oliva); }
+@media (max-width: 900px) { nav { gap: 0; font-size: .95rem; flex-wrap: nowrap; } nav a { padding: 4px 9px; white-space: nowrap; } }
+@media (max-width: 380px) { nav { font-size: .85rem; } nav a { padding: 4px 6px; } }

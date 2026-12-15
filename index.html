@@ -24,6 +24,26 @@
   </nav>
   <div class="buscador">
     <input id="buscar" type="search" placeholder="Buscar…" aria-label="Buscar">
+    <button id="filtro-boton" type="button" aria-label="Filtros de precio" aria-expanded="false" aria-controls="panel-filtro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500Z"/></svg>
+      <span id="filtro-marca" hidden></span>
+    </button>
+    <div id="panel-filtro" hidden>
+      <p class="titulo-panel">Ordenar por precio</p>
+      <div class="chips">
+        <button class="chip" type="button" data-clave="orden" data-valor="alta" aria-pressed="false">Más alto a más bajo</button>
+        <button class="chip" type="button" data-clave="orden" data-valor="baja" aria-pressed="false">Más bajo a más alto</button>
+      </div>
+      <p class="titulo-panel">Precio máximo</p>
+      <div class="chips">
+        <button class="chip" type="button" data-clave="tope" data-valor="20000" aria-pressed="false">Menos de $20.000</button>
+        <button class="chip" type="button" data-clave="tope" data-valor="50000" aria-pressed="false">Menos de $50.000</button>
+        <button class="chip" type="button" data-clave="tope" data-valor="100000" aria-pressed="false">Menos de $100.000</button>
+        <button class="chip" type="button" data-clave="tope" data-valor="150000" aria-pressed="false">Menos de $150.000</button>
+      </div>
+      <p id="resultados" role="status"></p>
+      <button id="quitar-filtros" type="button">Quitar filtros</button>
+    </div>
   </div>
   <button id="abrir-carrito" type="button" aria-label="Ver carrito">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
@@ -272,6 +292,16 @@ function animar(tarjetas) {
 
 const secciones = [...document.querySelectorAll(".coleccion")];
 const aviso = document.getElementById("aviso");
+const filtro = { orden: null, tope: null };
+
+// Panel desplegable del filtro
+const panel = document.getElementById("panel-filtro");
+const botonFiltro = document.getElementById("filtro-boton");
+const marca = document.getElementById("filtro-marca");
+const abrirPanel = abrir => { panel.hidden = !abrir; botonFiltro.setAttribute("aria-expanded", String(abrir)); };
+botonFiltro.onclick = () => abrirPanel(panel.hidden);
+document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target) && !botonFiltro.contains(e.target)) abrirPanel(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") abrirPanel(false); });
 
 fetch("productos.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -283,7 +313,9 @@ fetch("productos.json", { cache: "no-cache" })
       observador?.disconnect();
       secciones.forEach(sec => {
         const lista = productos.filter(p => p.categoria === sec.dataset.cat
-          && limpio([p.referencia, p.categoria, p.nombre, p.version_o_autor, p.detalle].join(" ")).includes(q));
+          && limpio([p.referencia, p.categoria, p.nombre, p.version_o_autor, p.detalle].join(" ")).includes(q)
+          && (!filtro.tope || p.precio < filtro.tope));
+        if (filtro.orden) lista.sort((a, b) => filtro.orden === "baja" ? a.precio - b.precio : b.precio - a.precio);
         const rej = sec.querySelector(".rejilla");
         rej.replaceChildren(...lista.map(tarjeta));
         animar(rej.children);
@@ -291,7 +323,28 @@ fetch("productos.json", { cache: "no-cache" })
         total += lista.length;
       });
       aviso.textContent = total ? "" : "No encontramos resultados.";
+      document.getElementById("resultados").textContent = `${total} ${total === 1 ? "resultado" : "resultados"}`;
       if (subir) (secciones.find(s => !s.hidden) || aviso).scrollIntoView();
+    };
+    const marcar = () => {
+      const n = Object.values(filtro).filter(Boolean).length;
+      marca.textContent = n;
+      marca.hidden = !n;
+    };
+    panel.querySelectorAll(".chip").forEach(chip => chip.onclick = () => {
+      const { clave, valor } = chip.dataset;
+      const activo = chip.getAttribute("aria-pressed") === "true";
+      panel.querySelectorAll(`[data-clave="${clave}"]`).forEach(o => o.setAttribute("aria-pressed", "false"));
+      chip.setAttribute("aria-pressed", String(!activo));
+      filtro[clave] = activo ? null : (clave === "tope" ? Number(valor) : valor);
+      marcar();
+      pintar(true);
+    });
+    document.getElementById("quitar-filtros").onclick = () => {
+      filtro.orden = filtro.tope = null;
+      panel.querySelectorAll(".chip").forEach(o => o.setAttribute("aria-pressed", "false"));
+      marcar();
+      pintar(false);
     };
     pintar(false);
     buscar.addEventListener("input", () => pintar(Boolean(buscar.value)));
