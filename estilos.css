@@ -170,3 +170,20 @@ body:has(#visor[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   .arte { mask-image: linear-gradient(transparent, #000 16%); }
 }
+
+/* Logo de la oveja y slogan */
+.logo { gap: 10px; }
+.logo img { display: block; width: auto; }
+.logo .oveja { height: 62px; }
+.logo .nombre { height: 34px; margin: 0 auto; }
+.logo .slogan { height: 15px; margin: 5px auto 0; }
+@media (max-width: 900px) {
+  .logo .oveja { height: 50px; }
+  .logo .nombre { height: 28px; }
+  .logo .slogan { height: 13px; }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  .barra { padding-inline: 3%; gap: 12px 16px; }
+  #buscar { width: 220px; }
+  nav a { padding: 6px 14px; }
+}
