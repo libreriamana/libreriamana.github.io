@@ -63,7 +63,7 @@ section { padding: 48px 6%; }
 #pedir h2 { font-size: 2.2rem; text-align: center; margin-bottom: 24px; }
 .pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto; padding: 0; list-style-position: inside; }
 .pasos li { background: rgba(255,246,235,.94); border: 1px solid var(--beige-dorado); border-radius: 18px; padding: 20px; }
-footer { padding: 28px 6%; text-align: center; background: var(--vino); color: var(--crema); }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 6%; background: var(--vino); color: var(--crema); }
 
 #carrito { width: min(440px, 92vw); margin: auto; padding: 24px; border: 0; border-radius: 22px; background: var(--crema); color: var(--chocolate); }
 #carrito::backdrop { background: rgba(40,18,8,.6); }
@@ -187,3 +187,10 @@ body:has(#visor[open]) { overflow: hidden; }
   #buscar { width: 220px; }
   nav a { padding: 6px 14px; }
 }
+
+/* Botones de redes en el pie de página */
+.redes { display: flex; flex-wrap: wrap; gap: 10px; }
+.red { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--crema); border-radius: 99px; background: transparent; color: var(--crema); font: 600 .9rem Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.red:hover { background: var(--crema); color: var(--vino); }
+.red svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+@media (max-width: 700px) { footer { justify-content: center; text-align: center; } .redes { justify-content: center; } }
