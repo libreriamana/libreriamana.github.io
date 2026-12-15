@@ -13,7 +13,7 @@ a { color: inherit; }
 
 .barra { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 12px 6%; background: #FCEBD8; }
 .logo { display: flex; align-items: center; gap: 10px; font-size: 2rem; text-decoration: none; line-height: 1; }
-.logo svg { width: 64px; }
+.logo img { width: 62px; }
 .logo small { display: block; font: 600 .6rem Inter, system-ui, sans-serif; letter-spacing: .18em; }
 nav { display: flex; gap: 8px; margin: 0 auto; font-family: var(--serif); font-size: 1.2rem; }
 nav a { padding: 6px 20px; border-radius: 99px; text-decoration: none; }
@@ -82,7 +82,7 @@ footer { padding: 28px 6%; text-align: center; background: var(--vino); color: v
 @media (max-width: 900px) {
   .barra { position: static; padding: 12px 16px; justify-content: space-between; }
   .logo { font-size: 1.6rem; }
-  .logo svg { width: 48px; }
+  .logo img { width: 48px; }
   nav { order: 3; width: 100%; justify-content: center; font-size: 1.05rem; }
   nav a { padding: 4px 12px; }
   #buscar { order: 4; width: 100%; }
@@ -129,3 +129,20 @@ body:has(#visor[open]) { overflow: hidden; }
 
 .portada h1.versiculo { font-size: clamp(1.8rem, 2.6vw, 2.8rem); line-height: 1.2; font-style: italic; font-weight: 500; }
 .versiculo cite { display: block; margin-top: 10px; font-size: 1.2rem; color: var(--beige-dorado); }
+
+/* Portada: fondo continuo, sin borde marcado detrás del versículo */
+.portada { isolation: isolate; background: #5a3018; }
+.portada::after { content: ""; position: absolute; inset: -40px; z-index: -2; background: url(img/portada-color.jpg) center / cover; filter: blur(28px) brightness(.7); }
+.portada::before { z-index: -1; width: 24vw; opacity: .9; mask-image: linear-gradient(90deg, #000 20%, transparent); }
+.arte { z-index: -1; width: 66%; mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.35) 14%, #000 36%); }
+.texto { text-shadow: 0 1px 3px rgba(30,12,4,.9), 0 0 18px rgba(30,12,4,.75); }
+@media (max-width: 900px) {
+  .arte { z-index: auto; width: 100%; mask-image: linear-gradient(transparent, #000 30%); }
+}
+/* Biblias completas y transición suave, sin manchas */
+.portada { min-height: clamp(460px, 37vw, 700px); }
+.portada::after { inset: 0; filter: none; background: radial-gradient(ellipse 60% 90% at 52% 35%, #8a5530, transparent 75%), #54301a; }
+@media (min-width: 901px) {
+  .arte { width: auto; height: 100%; max-width: 70%; aspect-ratio: 1547 / 910; object-position: right center; mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.45) 12%, #000 30%); }
+}
+@media (max-width: 900px) { .portada { min-height: 0; } }
