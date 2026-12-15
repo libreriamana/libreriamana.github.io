@@ -188,9 +188,16 @@ body:has(#visor[open]) { overflow: hidden; }
   nav a { padding: 6px 14px; }
 }
 
-/* Botones de redes en el pie de página */
-.redes { display: flex; flex-wrap: wrap; gap: 10px; }
-.red { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--crema); border-radius: 99px; background: transparent; color: var(--crema); font: 600 .9rem Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
-.red:hover { background: var(--crema); color: var(--vino); }
-.red svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+/* Botones de redes: solo iconos, con sus colores */
+.redes { display: flex; flex-wrap: wrap; gap: 14px; }
+.red { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; color: #fff; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.35); transition: transform .2s ease; }
+.red:hover { transform: translateY(-3px) scale(1.08); }
+.red svg { width: 25px; height: 25px; fill: currentColor; }
+.wa { background: linear-gradient(135deg, #3ee56b, #12af3f); }
+.ig { background: radial-gradient(circle at 25% 100%, #ffd35a 0, #ff6a2b 28%, #e1306c 52%, #a033c0 75%, #5b51d8 100%); }
+.fb { background: #fff; }
+.fb svg { width: 100%; height: 100%; fill: #1877f2; }
+.tw { background: #000; }
+.tk { background: #010101; }
+.tk svg { width: 27px; height: 27px; }
 @media (max-width: 700px) { footer { justify-content: center; text-align: center; } .redes { justify-content: center; } }
