@@ -146,3 +146,11 @@ body:has(#visor[open]) { overflow: hidden; }
   .arte { width: auto; height: 100%; max-width: 70%; aspect-ratio: 1547 / 910; object-position: right center; mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.45) 12%, #000 30%); }
 }
 @media (max-width: 900px) { .portada { min-height: 0; } }
+
+/* Difuminado solo detrás de las letras; el fondo no cambia */
+.texto { max-width: 470px; text-shadow: none; color: #4a1f10; }
+.halo { box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; border-radius: 8px; background: rgba(255,246,235,.82); box-shadow: 0 0 6px 3px rgba(255,246,235,.82); }
+.portada h1.versiculo { line-height: 1.55; }
+.texto p { line-height: 2; }
+.texto .ante, .versiculo cite { color: var(--vino); }
+.boton.borde { background: rgba(255,246,235,.9); border-color: var(--vino); color: var(--vino); }
