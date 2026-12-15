@@ -68,5 +68,57 @@
       "fotos/BIB-005.jpg",
       "fotos/BIB-005-2.jpg"
     ]
+  },
+  {
+    "referencia": "LIB-001",
+    "categoria": "Libros",
+    "nombre": "Un año con la Palabra",
+    "version_o_autor": "Devocional",
+    "detalle": "365 lecturas · Tapa dura",
+    "precio": 62000,
+    "color": "#5f6638",
+    "disponible": "si",
+    "fotos": [
+      "fotos/LIB-001.jpg"
+    ]
+  },
+  {
+    "referencia": "LIB-002",
+    "categoria": "Libros",
+    "nombre": "El Peregrino",
+    "version_o_autor": "John Bunyan",
+    "detalle": "Clásico cristiano · Tapa blanda",
+    "precio": 38000,
+    "color": "#7a2a22",
+    "disponible": "si",
+    "fotos": [
+      "fotos/LIB-002.jpg"
+    ]
+  },
+  {
+    "referencia": "LBT-001",
+    "categoria": "Libretas",
+    "nombre": "Libreta Terracota",
+    "version_o_autor": "Maná",
+    "detalle": "Tapa dura · Con elástico · 96 hojas",
+    "precio": 28000,
+    "color": "#c8693a",
+    "disponible": "si",
+    "fotos": [
+      "fotos/LBT-001.jpg"
+    ]
+  },
+  {
+    "referencia": "LBT-002",
+    "categoria": "Libretas",
+    "nombre": "Libreta Vino",
+    "version_o_autor": "Maná",
+    "detalle": "Tapa flexible · Con cinta · 80 hojas",
+    "precio": 15000,
+    "color": "#6b0f24",
+    "disponible": "si",
+    "fotos": [
+      "fotos/LBT-002.jpg"
+    ]
   }
 ]
