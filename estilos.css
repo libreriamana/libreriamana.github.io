@@ -227,3 +227,6 @@ body:has(#visor[open]) { overflow: hidden; }
 @media (max-width: 900px) { .para-fila { padding: 20px 16px 0; gap: 8px; } .para-fila .chip { padding: 8px 14px; font-size: .9rem; } }
 .para-fila .chip[aria-pressed="true"] { background: var(--vino); border-color: var(--vino); color: var(--crema); }
 @media (max-width: 900px) { .para-fila { gap: 6px; } .para-fila .chip { padding: 8px 11px; font-size: .85rem; } }
+
+/* Ver más */
+.ver-mas { display: block; margin: 26px auto 0; padding: 12px 34px; }

@@ -7,7 +7,7 @@
 <link rel="icon" href="img/oveja.png">
 <meta name="description" content="Biblias, libros y libretas con pedido directo por WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=15">
+<link rel="stylesheet" href="estilos.css?v=16">
 </head>
 <body>
 <header class="barra">
@@ -318,6 +318,30 @@ fetch("productos.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(productos => {
     const buscar = document.getElementById("buscar");
+    // "Ver más": 10 productos por categoría y 10 más cada vez
+    const PASO = 10;
+    const botonMas = sec => {
+      let b = sec.querySelector(".ver-mas");
+      if (!b) {
+        b = crear("button", "boton ver-mas");
+        b.type = "button";
+        b.onclick = () => {
+          const nuevas = b.lista.slice(b.mostrados, b.mostrados + PASO);
+          b.mostrados += nuevas.length;
+          const tarjetas = nuevas.map(tarjeta);
+          sec.querySelector(".rejilla").append(...tarjetas);
+          animar(tarjetas);
+          actualizarMas(b);
+        };
+        sec.append(b);
+      }
+      return b;
+    };
+    const actualizarMas = b => {
+      const faltan = b.lista.length - b.mostrados;
+      b.hidden = faltan <= 0;
+      b.textContent = `Ver más (${faltan})`;
+    };
     const pintar = subir => {
       const q = limpio(buscar.value);
       let total = 0;
@@ -328,8 +352,12 @@ fetch("productos.json", { cache: "no-cache" })
           && (!filtro.tope || p.precio < filtro.tope) && coincidePara(p));
         if (filtro.orden) lista.sort((a, b) => filtro.orden === "baja" ? a.precio - b.precio : b.precio - a.precio);
         const rej = sec.querySelector(".rejilla");
-        rej.replaceChildren(...lista.map(tarjeta));
+        const mas = botonMas(sec);
+        mas.mostrados = Math.min(PASO, lista.length);
+        mas.lista = lista;
+        rej.replaceChildren(...lista.slice(0, mas.mostrados).map(tarjeta));
         animar(rej.children);
+        actualizarMas(mas);
         sec.hidden = !lista.length;
         total += lista.length;
       });
