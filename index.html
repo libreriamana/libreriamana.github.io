@@ -7,7 +7,7 @@
 <link rel="icon" href="img/oveja.png">
 <meta name="description" content="Biblias, libros y libretas con pedido directo por WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=10">
+<link rel="stylesheet" href="estilos.css?v=15">
 </head>
 <body>
 <header class="barra">
@@ -62,6 +62,13 @@
     </div>
     <img class="arte" src="img/portada-color.jpg" alt="Biblias de colores: floral oscura, león fucsia y blanca con flores">
   </section>
+
+  <div class="para-fila" role="group" aria-label="Filtrar por">
+    <button type="button" class="chip" data-para="" aria-pressed="true">Todos</button>
+    <button type="button" class="chip" data-para="hombre" aria-pressed="false">Para hombre</button>
+    <button type="button" class="chip" data-para="mujer" aria-pressed="false">Para mujer</button>
+    <button type="button" class="chip" data-para="ninos" aria-pressed="false">Para niños</button>
+  </div>
 
   <section id="catalogo" class="coleccion" data-cat="Biblias">
     <h2 class="adorno"><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg><span>Nuestras Biblias</span><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg></h2>
@@ -225,7 +232,7 @@ function tarjeta(p) {
   const sumar = crear("button", "boton agregar", "Agregar al carrito");
   sumar.type = "button";
   sumar.onclick = () => { carrito.set(p.referencia, { p, n: (carrito.get(p.referencia)?.n || 0) + 1 }); pintarCarrito(); };
-  a.append(galeria(p), crear("small", "", p.referencia), crear("h3", "", p.nombre),
+  a.append(galeria(p), crear("small", "", p.para ? `${p.referencia} · ${etiquetas[grupo(p)]}` : p.referencia), crear("h3", "", p.nombre),
     crear("p", "", `${p.version_o_autor} · ${p.detalle}`), crear("strong", "precio", pesos(p.precio)), boton);
   if (!agotado) a.append(sumar);
   return a;
@@ -292,7 +299,11 @@ function animar(tarjetas) {
 
 const secciones = [...document.querySelectorAll(".coleccion")];
 const aviso = document.getElementById("aviso");
-const filtro = { orden: null, tope: null };
+const filtro = { orden: null, tope: null, para: null };
+// "para": masculino y femenino salen en su filtro y en el unisex; sin clasificar se trata como unisex
+const grupo = p => { const v = limpio(p.para || "unisex"); return v.startsWith("nin") ? "ninos" : v.startsWith("masc") || v === "hombre" ? "hombre" : v.startsWith("fem") || v === "mujer" ? "mujer" : "unisex"; };
+const etiquetas = { hombre: "Hombre", mujer: "Mujer", ninos: "Niños", unisex: "Unisex" };
+const coincidePara = p => !filtro.para || grupo(p) === filtro.para || (grupo(p) === "unisex" && filtro.para !== "ninos");
 
 // Panel desplegable del filtro
 const panel = document.getElementById("panel-filtro");
@@ -314,7 +325,7 @@ fetch("productos.json", { cache: "no-cache" })
       secciones.forEach(sec => {
         const lista = productos.filter(p => p.categoria === sec.dataset.cat
           && limpio([p.referencia, p.categoria, p.nombre, p.version_o_autor, p.detalle].join(" ")).includes(q)
-          && (!filtro.tope || p.precio < filtro.tope));
+          && (!filtro.tope || p.precio < filtro.tope) && coincidePara(p));
         if (filtro.orden) lista.sort((a, b) => filtro.orden === "baja" ? a.precio - b.precio : b.precio - a.precio);
         const rej = sec.querySelector(".rejilla");
         rej.replaceChildren(...lista.map(tarjeta));
@@ -340,9 +351,17 @@ fetch("productos.json", { cache: "no-cache" })
       marcar();
       pintar(true);
     });
+    const marcarPara = () => document.querySelectorAll(".para-fila .chip").forEach(c => c.setAttribute("aria-pressed", String((c.dataset.para || null) === filtro.para)));
+    document.querySelectorAll(".para-fila .chip").forEach(c => c.onclick = () => {
+      filtro.para = c.dataset.para || null;
+      marcarPara();
+      marcar();
+      pintar(false);
+    });
     document.getElementById("quitar-filtros").onclick = () => {
-      filtro.orden = filtro.tope = null;
+      filtro.orden = filtro.tope = filtro.para = null;
       panel.querySelectorAll(".chip").forEach(o => o.setAttribute("aria-pressed", "false"));
+      marcarPara();
       marcar();
       pintar(false);
     };

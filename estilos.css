@@ -220,3 +220,10 @@ body:has(#visor[open]) { overflow: hidden; }
 #resultados { margin: 0 0 10px; font-size: .85rem; font-weight: 600; color: var(--oliva); }
 @media (max-width: 900px) { nav { gap: 0; font-size: .95rem; flex-wrap: nowrap; } nav a { padding: 4px 9px; white-space: nowrap; } }
 @media (max-width: 380px) { nav { font-size: .85rem; } nav a { padding: 4px 6px; } }
+
+/* Filtro "Para hombre / mujer / niños" */
+.para-fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 28px 6% 0; }
+.para-fila .chip { padding: 10px 22px; font-size: 1rem; background: rgba(255,246,235,.94); }
+@media (max-width: 900px) { .para-fila { padding: 20px 16px 0; gap: 8px; } .para-fila .chip { padding: 8px 14px; font-size: .9rem; } }
+.para-fila .chip[aria-pressed="true"] { background: var(--vino); border-color: var(--vino); color: var(--crema); }
+@media (max-width: 900px) { .para-fila { gap: 6px; } .para-fila .chip { padding: 8px 11px; font-size: .85rem; } }
