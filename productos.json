@@ -2,11 +2,11 @@
   {
     "referencia": "BIB-001",
     "categoria": "Biblias",
-    "nombre": "Biblia Reina-Valera 1960",
+    "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Letra grande · Tapa dura",
-    "precio": 89000,
-    "color": "#4a2c1f",
+    "detalle": "Compacta, letra grande",
+    "precio": 130000,
+    "color": "#817d82",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-001.jpg",
@@ -16,11 +16,11 @@
   {
     "referencia": "BIB-002",
     "categoria": "Biblias",
-    "nombre": "Biblia NVI",
-    "version_o_autor": "NVI",
-    "detalle": "Tapa flexible",
-    "precio": 75000,
-    "color": "#7a2a22",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Compacta, letra grande",
+    "precio": 100000,
+    "color": "#614843",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-002.jpg",
@@ -30,43 +30,99 @@
   {
     "referencia": "BIB-003",
     "categoria": "Biblias",
-    "nombre": "Biblia de Jerusalén",
-    "version_o_autor": "Edición latinoamericana",
-    "detalle": "Notas y mapas",
-    "precio": 120000,
-    "color": "#5f6638",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Compacta, letra grande",
+    "precio": 140000,
+    "color": "#383434",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-003.jpg",
-      "fotos/BIB-003-2.jpg"
-    ]
-  },
-  {
-    "referencia": "BIB-004",
-    "categoria": "Biblias",
-    "nombre": "Biblia Dios Habla Hoy",
-    "version_o_autor": "DHH",
-    "detalle": "Lenguaje sencillo · Con deuterocanónicos",
-    "precio": 65000,
-    "color": "#9a4527",
-    "disponible": "si",
-    "fotos": [
-      "fotos/BIB-004.jpg",
-      "fotos/BIB-004-2.jpg"
+      "fotos/BIB-003-2.jpg",
+      "fotos/BIB-003-3.jpg"
     ]
   },
   {
     "referencia": "BIB-005",
     "categoria": "Biblias",
-    "nombre": "Biblia de Estudio RVR60",
+    "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Con notas y concordancia · Tapa dura",
-    "precio": 149000,
-    "color": "#3b2219",
+    "detalle": "Letra súper gigante",
+    "precio": 140000,
+    "color": "#665863",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-005.jpg",
       "fotos/BIB-005-2.jpg"
+    ]
+  },
+  {
+    "referencia": "BIB-006",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Letra súper gigante",
+    "precio": 170000,
+    "color": "#656a69",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-006.jpg"
+    ]
+  },
+  {
+    "referencia": "BIB-007",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Letra gigante",
+    "precio": 160000,
+    "color": "#4d575d",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-007.jpg",
+      "fotos/BIB-007-2.jpg"
+    ]
+  },
+  {
+    "referencia": "BIB-008",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Compacta, letra grande",
+    "precio": 120000,
+    "color": "#645b6a",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-008.jpg",
+      "fotos/BIB-008-2.jpg"
+    ]
+  },
+  {
+    "referencia": "BIB-009",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Letra gigante",
+    "precio": 150000,
+    "color": "#662838",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-009.jpg",
+      "fotos/BIB-009-2.jpg"
+    ]
+  },
+  {
+    "referencia": "BIB-010",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Tapa dura",
+    "precio": 130000,
+    "color": "#736e6e",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-010.jpg",
+      "fotos/BIB-010-2.jpg"
     ]
   },
   {
