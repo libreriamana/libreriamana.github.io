@@ -1,0 +1,3 @@
+Carpeta de fotos originales.
+Sube aqui las fotos tal como las tomaste (jpg, jpeg, png, webp o heic).
+Claude las comprime, las pasa a la carpeta fotos/ y luego borra esta carpeta.
