@@ -245,3 +245,17 @@ body:has(#visor[open]) { overflow: hidden; }
   nav a { padding: 12px; border-radius: 12px; white-space: normal; }
   .buscador { order: 4; }
 }
+
+/* Submenú de Biblias */
+.con-sub { position: relative; }
+.submenu { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); min-width: 220px; padding: 8px; border-radius: 16px; background: #FCEBD8; box-shadow: 0 10px 30px rgba(90,56,38,.2); font-size: 1rem; z-index: 20; }
+.submenu a { display: block; padding: 9px 14px; border-radius: 10px; white-space: nowrap; }
+.submenu a:hover { background: #F7DCC8; }
+.con-sub:hover .submenu, .con-sub:focus-within .submenu { display: block; }
+.subcat { max-width: 1600px; margin: 0 auto; padding: 8px 16px 0; text-align: center; }
+.subcat h3 { font-size: 1.7rem; color: var(--chocolate); margin-top: 18px; }
+@media (max-width: 900px) {
+  .con-sub .submenu { display: block; position: static; transform: none; box-shadow: none; background: none; padding: 0 0 6px; min-width: 0; font-size: .95rem; }
+  .submenu a { padding: 6px; opacity: .85; }
+}
+@media (min-width: 901px) { nav { align-items: center; } }
