@@ -230,3 +230,18 @@ body:has(#visor[open]) { overflow: hidden; }
 
 /* Ver más */
 .ver-mas { display: block; margin: 26px auto 0; padding: 12px 34px; }
+
+/* Menú: botón ☰ solo en celular */
+#menu-boton { display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F7DCC8; cursor: pointer; place-items: center; }
+#menu-boton svg { width: 24px; height: 24px; fill: none; stroke: var(--vino); stroke-width: 2.4; stroke-linecap: round; }
+.proximamente { text-align: center; font: italic 1.4rem var(--serif); color: var(--chocolate); padding: 28px 16px 40px; }
+.sub-fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 6px 16px 22px; }
+.sub-fila .chip[aria-pressed="true"] { background: var(--vino); color: var(--crema); }
+@media (max-width: 900px) {
+  .barra { position: sticky; top: 0; flex-wrap: wrap; }
+  #menu-boton { display: grid; order: 2; margin-left: auto; }
+  nav { display: none; order: 5; width: 100%; flex-direction: column; gap: 0; padding: 6px 0 4px; font-size: 1.15rem; text-align: center; }
+  nav.abierto { display: flex; }
+  nav a { padding: 12px; border-radius: 12px; white-space: normal; }
+  .buscador { order: 4; }
+}

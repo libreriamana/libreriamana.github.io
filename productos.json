@@ -512,8 +512,8 @@
     ]
   },
   {
-    "referencia": "LBT-001",
-    "categoria": "Libretas",
+    "referencia": "AGD-001",
+    "categoria": "Agendas",
     "nombre": "Libreta Terracota",
     "version_o_autor": "Maná",
     "detalle": "Tapa dura · Con elástico · 96 hojas",
@@ -521,12 +521,12 @@
     "color": "#c8693a",
     "disponible": "si",
     "fotos": [
-      "fotos/LBT-001.jpg"
+      "fotos/AGD-001.jpg"
     ]
   },
   {
-    "referencia": "LBT-002",
-    "categoria": "Libretas",
+    "referencia": "AGD-002",
+    "categoria": "Agendas",
     "nombre": "Libreta Vino",
     "version_o_autor": "Maná",
     "detalle": "Tapa flexible · Con cinta · 80 hojas",
@@ -534,7 +534,7 @@
     "color": "#6b0f24",
     "disponible": "si",
     "fotos": [
-      "fotos/LBT-002.jpg"
+      "fotos/AGD-002.jpg"
     ]
   }
 ]

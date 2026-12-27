@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maná · Inspirados en lo eterno</title>
 <link rel="icon" href="img/oveja.png">
-<meta name="description" content="Biblias, libros y libretas con pedido directo por WhatsApp.">
+<meta name="description" content="Biblias, libros y agendas con pedido directo por WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=16">
+<link rel="stylesheet" href="estilos.css?v=17">
 </head>
 <body>
 <header class="barra">
@@ -15,12 +15,13 @@
     <img class="oveja" src="img/oveja.png" alt="">
     <span><img class="nombre" src="img/mana.png" alt="Maná"><img class="slogan" src="img/slogan.png" alt="Inspirados en lo eterno"></span>
   </a>
-  <nav>
-    <a href="#inicio" class="activo">Inicio</a>
+  <button id="menu-boton" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav id="menu">
     <a href="#catalogo">Biblias</a>
     <a href="#libros">Libros</a>
-    <a href="#libretas">Libretas</a>
-    <a href="#pedir">Cómo pedir</a>
+    <a href="#agendas">Agendas</a>
+    <a href="#regalos">Regalos</a>
+    <a href="#promos">Promos</a>
   </nav>
   <div class="buscador">
     <input id="buscar" type="search" placeholder="Buscar…" aria-label="Buscar">
@@ -72,6 +73,15 @@
 
   <section id="catalogo" class="coleccion" data-cat="Biblias">
     <h2 class="adorno"><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg><span>Nuestras Biblias</span><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg></h2>
+    <div class="sub-fila" role="group" aria-label="Tipo de Biblia">
+      <button type="button" class="chip" aria-pressed="false">Letra súper gigante</button>
+      <button type="button" class="chip" aria-pressed="false">Letra gigante</button>
+      <button type="button" class="chip" aria-pressed="false">Manual grande</button>
+      <button type="button" class="chip" aria-pressed="false">Compacta</button>
+      <button type="button" class="chip" aria-pressed="false">Bolsillo</button>
+      <button type="button" class="chip" aria-pressed="false">Tapa dura</button>
+    </div>
+
     <div class="rejilla"></div>
   </section>
 
@@ -80,8 +90,20 @@
     <div class="rejilla"></div>
   </section>
 
-  <section id="libretas" class="coleccion" data-cat="Libretas">
-    <h2 class="adorno"><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg><span>Nuestras Libretas</span><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg></h2>
+  <section id="agendas" class="coleccion" data-cat="Agendas">
+    <h2 class="adorno"><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg><span>Nuestras Agendas</span><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg></h2>
+    <div class="rejilla"></div>
+  </section>
+
+  <section id="regalos" class="coleccion" data-cat="Regalos">
+    <h2 class="adorno"><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg><span>Regalos</span><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg></h2>
+    <p class="proximamente">Próximamente</p>
+    <div class="rejilla"></div>
+  </section>
+
+  <section id="promos" class="coleccion" data-cat="Promos">
+    <h2 class="adorno"><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg><span>Promos</span><svg class="rama" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 20Q35 22 68 12" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="18" cy="12" rx="10" ry="4" transform="rotate(30 18 12)"/><ellipse cx="36" cy="10" rx="10" ry="4" transform="rotate(40 36 10)"/><ellipse cx="54" cy="7" rx="9" ry="3.5" transform="rotate(20 54 7)"/><ellipse cx="30" cy="25" rx="10" ry="4" transform="rotate(-15 30 25)"/><ellipse cx="50" cy="21" rx="9" ry="3.5" transform="rotate(-25 50 21)"/></g></svg></h2>
+    <p class="proximamente">Próximamente</p>
     <div class="rejilla"></div>
   </section>
 
@@ -90,7 +112,7 @@
   <section id="pedir">
     <h2>Cómo pedir</h2>
     <ol class="pasos">
-      <li><strong>Elige</strong> tu Biblia, libro o libreta.</li>
+      <li><strong>Elige</strong> tu Biblia, libro o agenda.</li>
       <li><strong>Toca</strong> “Pedir por WhatsApp”: el mensaje ya va escrito.</li>
       <li><strong>Acordamos</strong> pago y entrega en el chat.</li>
     </ol>
@@ -265,10 +287,25 @@ function pintarCarrito() {
 document.getElementById("abrir-carrito").onclick = () => { pintarCarrito(); dialogoCarrito.showModal(); };
 document.getElementById("cerrar-carrito").onclick = () => dialogoCarrito.close();
 
+// Botones de tipo de Biblia (por ahora solo se marcan)
+document.querySelectorAll(".sub-fila .chip").forEach(c => c.onclick = () => {
+  const on = c.getAttribute("aria-pressed") === "true";
+  document.querySelectorAll(".sub-fila .chip").forEach(o => o.setAttribute("aria-pressed", "false"));
+  c.setAttribute("aria-pressed", String(!on));
+});
+
+// Menú desplegable (celular)
+const menu = document.getElementById("menu"), botonMenu = document.getElementById("menu-boton");
+const abrirMenu = abrir => { menu.classList.toggle("abierto", abrir); botonMenu.setAttribute("aria-expanded", String(abrir)); };
+botonMenu.onclick = () => abrirMenu(!menu.classList.contains("abierto"));
+menu.addEventListener("click", e => { if (e.target.closest("a")) abrirMenu(false); });
+document.addEventListener("click", e => { if (!menu.contains(e.target) && !botonMenu.contains(e.target)) abrirMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") abrirMenu(false); });
+
 // Marca en el menú la sección visible
 const enlaces = [...document.querySelectorAll("nav a")];
 addEventListener("scroll", () => {
-  let activo = enlaces[0];
+  let activo = null;
   enlaces.forEach(a => { const e = document.querySelector(a.hash); if (!e.hidden && e.getBoundingClientRect().top < innerHeight / 3) activo = a; });
   enlaces.forEach(a => a.classList.toggle("activo", a === activo));
 }, { passive: true });
@@ -358,7 +395,11 @@ fetch("productos.json", { cache: "no-cache" })
         rej.replaceChildren(...lista.slice(0, mas.mostrados).map(tarjeta));
         animar(rej.children);
         actualizarMas(mas);
-        sec.hidden = !lista.length;
+        const soloAviso = sec.querySelector(".proximamente");
+        const hayFiltro = q || Object.values(filtro).some(Boolean);
+        const sinProductos = !productos.some(p => p.categoria === sec.dataset.cat);
+        if (soloAviso) soloAviso.hidden = !sinProductos;
+        sec.hidden = !lista.length && !(soloAviso && sinProductos && !hayFiltro);
         total += lista.length;
       });
       aviso.textContent = total ? "" : "No encontramos resultados.";
