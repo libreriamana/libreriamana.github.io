@@ -4,35 +4,37 @@
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Compacta, letra grande",
+    "detalle": "Compacta - Simil piel con cierre - Letra 11 puntos",
     "precio": 130000,
-    "color": "#817d82",
+    "color": "#767076",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-001-2.jpg",
       "fotos/BIB-001.jpg"
-    ]
+    ],
+    "para": "mujer"
   },
   {
     "referencia": "BIB-002",
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Compacta, letra grande",
+    "detalle": "Compacta - Simil piel - Letra 11 puntos",
     "precio": 100000,
     "color": "#614843",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-002.jpg",
       "fotos/BIB-002-2.jpg"
-    ]
+    ],
+    "para": "mujer"
   },
   {
     "referencia": "BIB-003",
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Compacta, letra grande",
+    "detalle": "Simil piel - Letra 14 puntos - Canto dorado",
     "precio": 140000,
     "color": "#383434",
     "disponible": "si",
@@ -40,90 +42,448 @@
       "fotos/BIB-003.jpg",
       "fotos/BIB-003-2.jpg",
       "fotos/BIB-003-3.jpg"
-    ]
+    ],
+    "para": "mujer"
+  },
+  {
+    "referencia": "BIB-004",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Simil piel con cierre - Letra 14 puntos",
+    "precio": 160000,
+    "color": "#343234",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-004.jpg"
+    ],
+    "para": "mujer"
   },
   {
     "referencia": "BIB-005",
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Letra súper gigante",
+    "detalle": "Simil piel - Letra 18 puntos - Canto dorado",
     "precio": 140000,
     "color": "#665863",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-005.jpg",
       "fotos/BIB-005-2.jpg"
-    ]
+    ],
+    "para": "mujer"
   },
   {
     "referencia": "BIB-006",
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Letra súper gigante",
+    "detalle": "Simil piel - Letra 18 puntos - Canto dorado",
     "precio": 170000,
     "color": "#656a69",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-006.jpg"
-    ]
+    ],
+    "para": "mujer"
   },
   {
     "referencia": "BIB-007",
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Letra gigante",
+    "detalle": "Simil piel con cierre - Letra 14 puntos - Canto plateado",
     "precio": 160000,
     "color": "#4d575d",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-007.jpg",
       "fotos/BIB-007-2.jpg"
-    ]
+    ],
+    "para": "mujer"
   },
   {
     "referencia": "BIB-008",
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Compacta, letra grande",
+    "detalle": "Simil piel con cierre - Letra 11 puntos - Canto dorado",
     "precio": 120000,
     "color": "#645b6a",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-008.jpg",
       "fotos/BIB-008-2.jpg"
-    ]
+    ],
+    "para": "unisex"
   },
   {
     "referencia": "BIB-009",
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Letra gigante",
+    "detalle": "Simil piel con cierre - Letra 14 puntos - Canto plateado",
     "precio": 150000,
     "color": "#662838",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-009.jpg",
       "fotos/BIB-009-2.jpg"
-    ]
+    ],
+    "para": "hombre"
   },
   {
     "referencia": "BIB-010",
     "categoria": "Biblias",
     "nombre": "Biblia RVR 1960",
     "version_o_autor": "RVR 1960",
-    "detalle": "Tapa dura",
+    "detalle": "Una joven conforme al corazón de Dios - Tapa dura",
     "precio": 130000,
     "color": "#736e6e",
     "disponible": "si",
     "fotos": [
       "fotos/BIB-010.jpg",
       "fotos/BIB-010-2.jpg"
-    ]
+    ],
+    "para": "mujer"
+  },
+  {
+    "referencia": "BIB-011",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Interactiva - Tapa dura",
+    "precio": 100000,
+    "color": "#5a5648",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-011.jpg"
+    ],
+    "para": "niños"
+  },
+  {
+    "referencia": "BIB-012",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de boda - Símil piel - Filigrana Blanca - Rosada plata",
+    "precio": 110000,
+    "color": "#76716f",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-012.jpg",
+      "fotos/BIB-012-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-013",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia devocional lenguajes del amor - Blanco, oro rosa",
+    "precio": 150000,
+    "color": "#727273",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-013.jpg",
+      "fotos/BIB-013-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-014",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia mis quince - Frambuesa, amatista",
+    "precio": 130000,
+    "color": "#553d61",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-014.jpg",
+      "fotos/BIB-014-2.jpg"
+    ],
+    "para": "mujer"
+  },
+  {
+    "referencia": "BIB-015",
+    "categoria": "Biblias",
+    "nombre": "Nueva Biblia Viva",
+    "version_o_autor": "NBV",
+    "detalle": "Para maestros de Niños - Tapa rustica - Canto Blanco",
+    "precio": 100000,
+    "color": "#5f5947",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-015.jpg",
+      "fotos/BIB-015-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-016",
+    "categoria": "Biblias",
+    "nombre": "Nueva Biblia Viva",
+    "version_o_autor": "NBV",
+    "detalle": "Para Líderes de adolecentes",
+    "precio": 100000,
+    "color": "#6c6e72",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-016.jpg",
+      "fotos/BIB-016-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-017",
+    "categoria": "Biblias",
+    "nombre": "Nueva Biblia Viva",
+    "version_o_autor": "NBV",
+    "detalle": "Biblia devocional familiar - Rustica",
+    "precio": 95000,
+    "color": "#655560",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-017.jpg",
+      "fotos/BIB-017-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-018",
+    "categoria": "Biblias",
+    "nombre": "Nueva Versión Internacional",
+    "version_o_autor": "NVI",
+    "detalle": "Biblia de la mamá ocupada - Piel, turquesa",
+    "precio": 140000,
+    "color": "#6a6c6c",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-018.jpg",
+      "fotos/BIB-018-2.jpg"
+    ],
+    "para": "mujer"
+  },
+  {
+    "referencia": "BIB-019",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de la mujer conforme al corazón de dios - Piel imitación jardín - Piel morada turqueza",
+    "precio": 180000,
+    "color": "#788182",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-019.jpg",
+      "fotos/BIB-019-2.jpg"
+    ],
+    "para": "mujer"
+  },
+  {
+    "referencia": "BIB-020",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de apuntes - Tapa dura",
+    "precio": 170000,
+    "color": "#6f6f6f",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-020.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-021",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de apuntes - Tapa dura",
+    "precio": 170000,
+    "color": "#6a6464",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-021.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-022",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de apuntes - Tapa dura",
+    "precio": 170000,
+    "color": "#141415",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-022.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-023",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de apuntes - Tapa dura",
+    "precio": 170000,
+    "color": "#5e565a",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-023.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-024",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de apuntes - Tapa dura",
+    "precio": 170000,
+    "color": "#5c4a44",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-024.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-025",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de apuntes - Tapa dura",
+    "precio": 170000,
+    "color": "#4c4334",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-025.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-026",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia de apuntes - Tapa dura",
+    "precio": 170000,
+    "color": "#564f45",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-026.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-027",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Centrada en Cristo - Matizada - Símil piel",
+    "precio": 200000,
+    "color": "#7a7571",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-027.jpg",
+      "fotos/BIB-027-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-028",
+    "categoria": "Biblias",
+    "nombre": "Nueva Biblia de las Américas",
+    "version_o_autor": "NBLA",
+    "detalle": "Artística ilustrada - Multicolor, crema - Símil piel",
+    "precio": 200000,
+    "color": "#827d7a",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-028.jpg",
+      "fotos/BIB-028-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-029",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Biblia para ilustrar - Floral - Símil piel",
+    "precio": 250000,
+    "color": "#574f48",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-029.jpg",
+      "fotos/BIB-029-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-030",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Gigante - Símil piel con cierre - Letra 14 puntos - Canto dorado",
+    "precio": 168000,
+    "color": "#4d575d",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-030.jpg",
+      "fotos/BIB-030-2.jpg"
+    ],
+    "para": "mujer"
+  },
+  {
+    "referencia": "BIB-031",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Gigante - Símil piel con cierre - Letra 14 puntos - Canto dorado",
+    "precio": 168000,
+    "color": "#254247",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-031.jpg",
+      "fotos/BIB-031-2.jpg"
+    ],
+    "para": "mujer"
+  },
+  {
+    "referencia": "BIB-032",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Gigante - Símil piel con cierre - Letra 14 puntos - Canto dorado",
+    "precio": 168000,
+    "color": "#662838",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-032.jpg",
+      "fotos/BIB-032-2.jpg"
+    ],
+    "para": "unisex"
+  },
+  {
+    "referencia": "BIB-033",
+    "categoria": "Biblias",
+    "nombre": "Biblia RVR 1960",
+    "version_o_autor": "RVR 1960",
+    "detalle": "Gigante - Símil piel negro con cierre e índice - Letra 14 puntos - Palabras de Jesús en rojo",
+    "precio": 168000,
+    "color": "#04020d",
+    "disponible": "si",
+    "fotos": [
+      "fotos/BIB-033.jpg",
+      "fotos/BIB-033-2.jpg"
+    ],
+    "para": "hombre"
   },
   {
     "referencia": "LIB-001",
